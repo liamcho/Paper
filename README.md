@@ -41,11 +41,23 @@ Reparameterization trick -> z^(i,l) = \mu_i + \sigma_i^2 product \epsilion # \ep
             ------------------------------------------- #Process -------------------------------------------------
             
 #Forward Process : 0~255의 pixel value의 평균에 노이즈 성분을 더해서 새로운 평균을 구한다. 이를 반복하여 \mu를 0으로 만든다. 실제로는 1000스텝을 사용한다.(Diffusion Rate가 0.003정도이다),(image의 모든 픽셀에 적용된다, 또한 \mu 와 \epsilion은 정규분포를 따른다.)
+<img width="752" height="86" alt="image" src="https://github.com/user-attachments/assets/1919c5e0-4176-448c-8bff-412949c50f6f" />
 
 -> Diffusion Rate(\beta)와 시간(t)만 알면 어느 시점에서도 노이즈가 추가한 이미지를 구할 수 있다.
 어떤 위치에 있던 시초의 위치에서 Product 연산을 통해 구할 수 있다. 
 
 <img width="867" height="413" alt="image" src="https://github.com/user-attachments/assets/f8b8add7-651f-4f21-b7fa-2a6560e922f1" />
+
+실제로는 alpha_t를 많이 사용한다. => 1 - diffusion Rate = 원본 데이터를 얼마나 가져갈건지 수치 
+
+<img width="948" height="515" alt="image" src="https://github.com/user-attachments/assets/23dc937f-6125-4c96-a2d8-6d4e26dce401" />
+여기 이미지에선 최종적으로 T=1000에 도달하면 Diffusion Rate = 0.02가 된다., 또한 alpha_bars는 alpha의 누적곱이다.
+
+<img width="960" height="521" alt="image" src="https://github.com/user-attachments/assets/8178a421-9823-4180-96fa-8b4ab5748ba5" />
+
+
+1 . 일단 0-255사이의 그림이 들어오면 각 픽셀의 값을 -1~1사이의 숫자로 정규화한다. (0이 중심인 Gaussian distribute)
+2. 그 이후 reparameterization을 통해 x_t값을 정한다.
 
 #Backward Process : 
 
